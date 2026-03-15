@@ -11,14 +11,8 @@ test:
   stage: test
   script:
     - cd tc
-    
-    # Ставим зависимости
     - npm install
-    
-    # Компилируем
-    - npx tsc code/*.ts --outDir ./dist
-    
-    # Запускаем тесты
-    - npx vitest run
+    - npm run build   
+    - npm test
   only:
     - branches
