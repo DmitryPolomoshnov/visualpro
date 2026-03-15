@@ -89,10 +89,8 @@ function formatCSVFileToJSONFile(input, output, delimiter) {
                         .map(function (line) { return line.trim(); })
                         .filter(function (line) { return line.length > 0; });
                     jsonData = csvToJSON(lines, delimiter);
-                    // Записываем JSON в файл с форматированием
                     return [4 /*yield*/, fs_1.promises.writeFile(output, JSON.stringify(jsonData, null, 2), 'utf-8')];
                 case 2:
-                    // Записываем JSON в файл с форматированием
                     _a.sent();
                     console.log("\u0424\u0430\u0439\u043B \u0443\u0441\u043F\u0435\u0448\u043D\u043E \u043F\u0440\u0435\u043E\u0431\u0440\u0430\u0437\u043E\u0432\u0430\u043D \u0438 \u0441\u043E\u0445\u0440\u0430\u043D\u0435\u043D \u0432 ".concat(output));
                     return [3 /*break*/, 4];

@@ -3,11 +3,10 @@ import { formatCSVFileToJSONFile } from '../code/lab3';
 import * as fs from 'fs';
 
 describe('formatCSVFileToJSONFile с ручными заглушками', () => {
-    // Сохраняем оригинальные функции
+
     const originalReadFile = fs.promises.readFile;
     const originalWriteFile = fs.promises.writeFile;
 
-    // Ручные заглушки
     let readFileCalled = false;
     let writeFileCalled = false;
     let readFilePath = '';
@@ -15,16 +14,22 @@ describe('formatCSVFileToJSONFile с ручными заглушками', () =>
     let writeFileContent = '';
     let writeFileEncoding = '';
 
-    // Восстанавливаем оригинальные функции после каждого теста
     afterEach(() => {
         fs.promises.readFile = originalReadFile;
         fs.promises.writeFile = originalWriteFile;
+        
+        readFileCalled = false;
+        writeFileCalled = false;
+        readFilePath = '';
+        writeFilePath = '';
+        writeFileContent = '';
+        writeFileEncoding = '';
     });
 
     const mockReadFile = async (path: string, encoding: string) => {
         readFileCalled = true;
         readFilePath = path;
-        return 'name,age,city\nDmitriy,20,Novosibirsk\Nataliya,22,Leningrad\nAlexander,15,Moscow';
+        return 'name,age,city\nDmitriy,20,Novosibirsk\nNataliya,22,Leningrad\nAlexander,15,Moscow';
     };
 
     const mockWriteFile = async (path: string, content: string, encoding: string) => {
@@ -35,18 +40,16 @@ describe('formatCSVFileToJSONFile с ручными заглушками', () =>
     };
 
     it('должен вызвать readFile и writeFile с правильными параметрами', async () => {
-        // Подменяем функции на заглушки
+
         fs.promises.readFile = mockReadFile as any;
         fs.promises.writeFile = mockWriteFile as any;
 
-        // Вызываем тестируемую функцию
+
         await formatCSVFileToJSONFile('../code/data.csv', '../code/output.json', ',');
 
-        // Проверяем что readFile вызван
         expect(readFileCalled).toBe(true);
         expect(readFilePath).toBe('../code/data.csv');
 
-        // Проверяем что writeFile вызван
         expect(writeFileCalled).toBe(true);
         expect(writeFilePath).toBe('../code/output.json');
         expect(writeFileEncoding).toBe('utf-8');
@@ -72,11 +75,10 @@ describe('formatCSVFileToJSONFile с ручными заглушками', () =>
         expect(parsed[0].name).toBe('Dmitriy');
         expect(parsed[1].name).toBe('Nataliya');
         expect(parsed[2].name).toBe('Alexander');
-        
     });
 
     it('должен вызывать writeFile ТОЛЬКО после успешного readFile', async () => {
-        // Сброс флагов
+        // Сброс флагов уже в afterEach, но можно и здесь
         readFileCalled = false;
         writeFileCalled = false;
 
@@ -99,7 +101,6 @@ describe('formatCSVFileToJSONFile с ручными заглушками', () =>
         expect(writeFileCalled).toBe(false);
     });
 
-    // проверка на типы 
     it('должен правильно определять типы данных (числа/строки)', async () => {
         fs.promises.readFile = mockReadFile as any;
         fs.promises.writeFile = mockWriteFile as any;
