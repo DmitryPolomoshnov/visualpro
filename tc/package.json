@@ -1,6 +1,20 @@
 {
+  "name": "tc_term3",
+  "version": "1.0.0",
+  "description": "Лабораторные работы по Теории компиляторов",
+  "type": "module",
   "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
     "build": "tsc code/*.ts --outDir ./dist",
-    "test": "vitest run"
-  }
+    "start": "node dist/lab3.js"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "typescript": "^5.0.0",
+    "vitest": "^0.34.6"
+  },
+  "author": "",
+  "license": "ISC"
 }
