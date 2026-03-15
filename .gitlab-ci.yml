@@ -6,18 +6,24 @@ stages:
 cache:
   paths:
     - tc/node_modules/
-
-before_script:
-  - cd tc
+    - tests/node_modules/
 
 test:
   stage: test
   script:
-    - npm ci
+    # Устанавливаем TypeScript глобально
+    - npm install -g typescript
+    
+    # Компилируем lab3.ts
+    - cd tc
+    - tsc lab3.ts
+    
+    # Запускаем скомпилированный файл
+    - node lab3.js
+    
+    # Переходим в tests и запускаем тесты
+    - cd ../tests
+    - npm install
     - npm test
-  artifacts:
-    paths:
-      - tc/test-results/       
-      - tc/coverage/           
   only:
     - branches
