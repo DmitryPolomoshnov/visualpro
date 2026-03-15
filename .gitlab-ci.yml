@@ -11,7 +11,7 @@ test:
   stage: test
   script:
     - cd tc
-    - npm install  # вместо npm ci
+    - npm install 
     - npx vitest run
   only:
     - branches
