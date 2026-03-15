@@ -1,16 +1,17 @@
 image: node:18
+
 stages:
   - test
+
 cache:
   paths:
-    - tc/node_modules/ 
+    - tc/node_modules/
+
 test:
   stage: test
   script:
     - cd tc
     - npm install
-    - npx tsc code/*.ts --outDir ./dist
-    - node dist/lab3.js
     - npm test
   only:
     - branches
