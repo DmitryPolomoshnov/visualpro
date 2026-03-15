@@ -11,9 +11,14 @@ test:
   stage: test
   script:
     - cd tc
-    - npm ci
+    
+    # Ставим зависимости
+    - npm install
+    
+    # Компилируем
     - npx tsc code/*.ts --outDir ./dist
-    - node dist/lab3.js
+    
+    # Запускаем тесты
     - npx vitest run
   only:
     - branches
