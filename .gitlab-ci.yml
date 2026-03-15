@@ -5,20 +5,17 @@ stages:
 
 cache:
   paths:
-    - tc/node_modules/ 
-
-before_script:
-  - cd tc 
+    - tc/node_modules/
 
 test:
   stage: test
   script:
-    - npm ci      
-    - npm test     
+    - cd tc
+    - npm install  # вместо npm ci
+    - npx vitest run
   only:
     - branches
   artifacts:
-    reports:
-      junit: tc/junit.xml  
     paths:
-      - tc/coverage/       
+      - tc/test-results/
+    when: always
