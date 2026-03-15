@@ -1,29 +1,16 @@
 image: node:18
-
 stages:
   - test
-
 cache:
   paths:
-    - tc/node_modules/
-    - tests/node_modules/
-
+    - tc/node_modules/ 
 test:
   stage: test
   script:
-    # Устанавливаем TypeScript глобально
-    - npm install -g typescript
-    
-    # Компилируем lab3.ts
     - cd tc
-    - tsc lab3.ts
-    
-    # Запускаем скомпилированный файл
-    - node lab3.js
-    
-    # Переходим в tests и запускаем тесты
-    - cd ../tests
     - npm install
+    - npx tsc code/*.ts --outDir ./dist
+    - node dist/lab3.js
     - npm test
   only:
     - branches
