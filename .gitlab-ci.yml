@@ -5,12 +5,20 @@ stages:
 
 cache:
   paths:
-    - node_modules/
+    - tc/node_modules/ 
+
+before_script:
+  - cd tc 
 
 test:
   stage: test
   script:
-    - npm ci       
-    - npm test
+    - npm ci      
+    - npm test     
   only:
     - branches
+  artifacts:
+    reports:
+      junit: tc/junit.xml  
+    paths:
+      - tc/coverage/       
