@@ -18,4 +18,4 @@ test:
       - tc/test-results/
     when: always
   only:
-    - lab3
+    - lab4
