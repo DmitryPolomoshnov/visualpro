@@ -11,10 +11,9 @@ test:
   stage: test
   script:
     - cd tc
-    - npm install
-    - chmod +x node_modules/.bin/vitest  
+    - npm ci
     - npx tsc code/*.ts --outDir ./dist
     - node dist/lab3.js
-    - npm test  
+    - npx vitest run
   only:
     - branches
