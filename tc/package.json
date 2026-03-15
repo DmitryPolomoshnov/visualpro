@@ -1,7 +1,7 @@
 {
   "name": "tc_term3",
   "version": "1.0.0",
-  "description": "# Authors  Medvedeva A., Polomoshnov D.",
+  "description": "# Author Polomoshnov D.",
   "main": "index.js",
   "scripts": {
     "test": "vitest",
@@ -9,17 +9,6 @@
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://gitlab.com/tarantul04/tc_term3.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://gitlab.com/tarantul04/tc_term3/issues"
-  },
-  "homepage": "https://gitlab.com/tarantul04/tc_term3#readme",
   "devDependencies": {
     "@types/node": "^18.19.0",
     "@vitest/ui": "^0.34.6",
