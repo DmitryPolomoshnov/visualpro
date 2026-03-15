@@ -12,6 +12,9 @@ test:
   script:
     - cd tc
     - npm install
-    - npm test
+    - chmod +x node_modules/.bin/vitest  
+    - npx tsc code/*.ts --outDir ./dist
+    - node dist/lab3.js
+    - npm test  
   only:
     - branches
