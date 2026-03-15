@@ -10,9 +10,10 @@ cache:
 test:
   stage: test
   script:
+    - npm install -g typescript  
     - cd tc
     - npm install
-    - npm run build   
-    - npm test
+    - tsc code/*.ts --outDir ./dist 
+    - npx vitest run
   only:
     - branches
