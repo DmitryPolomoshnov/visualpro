@@ -7,19 +7,15 @@ cache:
   paths:
     - tc/node_modules/
 
-before_script:
-  - cd tc
-  - npm install
-
 test:
   stage: test
   script:
-    - npm install 
-    - npm list --depth=0  
-    - npx vitest run --reporter=verbose 
+    - cd tc
+    - npm install
+    - npx vitest run
   artifacts:
     paths:
       - tc/test-results/
     when: always
   only:
-    - branches
+    - lab3
